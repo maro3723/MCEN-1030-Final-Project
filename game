@@ -1,0 +1,161 @@
+import random
+import turtle
+
+WIDTH = 800
+HEIGHT = 600
+
+screen = turtle.Screen()
+screen.setup(WIDTH, HEIGHT)
+screen.bgcolor("#050816")
+screen.title("Space Dodge")
+screen.tracer(0)
+
+# Stars in the background
+stars = turtle.Turtle()
+stars.hideturtle()
+stars.penup()
+
+for _ in range(90):
+    stars.goto(random.randint(-390, 390), random.randint(-290, 290))
+    stars.dot(random.choice([2, 3]), random.choice(["white", "lightblue"]))
+
+# Your spaceship
+player = turtle.Turtle()
+player.shape("triangle")
+player.color("cyan")
+player.penup()
+player.setheading(90)
+player.shapesize(1.4)
+player.goto(0, -245)
+
+# Score and instructions
+score = 0
+status = turtle.Turtle()
+status.hideturtle()
+status.penup()
+status.color("white")
+status.goto(0, 265)
+
+def show_score():
+    status.clear()
+    status.write(
+        f"Score: {score}    Move: LEFT/RIGHT or A/D    Restart: R",
+        align="center",
+        font=("Arial", 13, "bold")
+    )
+
+show_score()
+
+# Game-over message
+message = turtle.Turtle()
+message.hideturtle()
+message.penup()
+message.color("white")
+
+meteors = []
+frame = 0
+game_over = False
+
+
+def move_left():
+    if not game_over:
+        player.setx(max(-WIDTH / 2 + 30, player.xcor() - 35))
+        screen.update()
+
+
+def move_right():
+    if not game_over:
+        player.setx(min(WIDTH / 2 - 30, player.xcor() + 35))
+        screen.update()
+
+
+def spawn_meteor():
+    meteor = turtle.Turtle()
+    meteor.shape("circle")
+    meteor.color(random.choice(["orange", "red", "yellow", "magenta"]))
+    meteor.shapesize(random.uniform(0.7, 1.2))
+    meteor.penup()
+    meteor.goto(random.randint(-370, 370), HEIGHT / 2)
+    meteors.append({
+        "sprite": meteor,
+        "speed": random.uniform(4, 7) + min(score, 20) * 0.15
+    })
+
+
+def finish_game():
+    global game_over
+    game_over = True
+    message.goto(0, 20)
+    message.write("GAME OVER", align="center", font=("Arial", 32, "bold"))
+    message.goto(0, -25)
+    message.write(f"Final score: {score}", align="center",
+                  font=("Arial", 18, "normal"))
+    message.goto(0, -65)
+    message.write("Press R to play again", align="center",
+                  font=("Arial", 14, "normal"))
+    screen.update()
+
+
+def update():
+    global frame, score
+
+    if game_over:
+        return
+
+    frame += 1
+    spawn_interval = max(9, 24 - score // 4)
+
+    if frame % spawn_interval == 0:
+        spawn_meteor()
+
+    score_changed = False
+
+    for meteor in meteors[:]:
+        sprite = meteor["sprite"]
+        sprite.sety(sprite.ycor() - meteor["speed"])
+
+        if sprite.distance(player) < 28:
+            finish_game()
+            return
+
+        if sprite.ycor() < -HEIGHT / 2:
+            sprite.hideturtle()
+            meteors.remove(meteor)
+            score += 1
+            score_changed = True
+
+    if score_changed:
+        show_score()
+
+    screen.update()
+    screen.ontimer(update, 20)
+
+
+def restart():
+    global score, frame, game_over
+
+    if not game_over:
+        return
+
+    for meteor in meteors:
+        meteor["sprite"].hideturtle()
+    meteors.clear()
+
+    score = 0
+    frame = 0
+    game_over = False
+    player.goto(0, -245)
+    message.clear()
+    show_score()
+    update()
+
+
+screen.onkey(move_left, "Left")
+screen.onkey(move_right, "Right")
+screen.onkey(move_left, "a")
+screen.onkey(move_right, "d")
+screen.onkey(restart, "r")
+screen.listen()
+
+update()
+turtle.done()
