@@ -1,1 +1,8 @@
-python ".\actual work\play_with_snow_data.py"
+# notes for everything about this 
+# Here’s how the files work together, from fetching the data to seeing the graph:
+# fetch_snow_data.py visits the OnTheSnow and Skiresort websites, extracts their snowfall information, and saves it into the two CSV files below. Run this when you want to refresh the data from the websites.
+# onthesnow_annual_snowfall.csv contains snowfall totals by season, in inches. It also identifies incomplete seasons and OnTheSnow’s reported average.
+# skiresort_max_history.csv contains daily history, including base and mountain snow depth in centimeters.
+# play_with_snow_data.py reads both CSVs. It prints a few snowfall statistics, then graphs annual snowfall and daily snow depths.
+# requirements.txt lists Matplotlib, the library the Python script uses to draw the graphs. It isn’t a data file.
+# snow_data_graphs.png is the finished graph image saved by the Python script.
