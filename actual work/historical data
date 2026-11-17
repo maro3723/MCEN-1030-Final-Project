@@ -3,6 +3,8 @@
 # fetch_snow_data.py visits the OnTheSnow and Skiresort websites, extracts their snowfall information, and saves it into the two CSV files below. Run this when you want to refresh the data from the websites.
 # onthesnow_annual_snowfall.csv contains snowfall totals by season, in inches. It also identifies incomplete seasons and OnTheSnow’s reported average.
 # skiresort_max_history.csv contains daily history, including base and mountain snow depth in centimeters.
-# play_with_snow_data.py reads both CSVs. It prints a few snowfall statistics, then graphs annual snowfall and daily snow depths.
-# requirements.txt lists Matplotlib, the library the Python script uses to draw the graphs. It isn’t a data file.
-# snow_data_graphs.png is the finished graph image saved by the Python script.
+# requirements.txt lists Matplotlib, which the plotting script needs.
+# snow_data_graphs.png is generated output: annual snowfall and packed snow depth.
+# fresh_snow_depth_graph.png is generated output: estimated fresh snow depth, plus yearly-average lines for base and mountain.
+# play_with_snow_data.py still prints the snowfall statistics, but now also reads both CSVs and creates the graphs. For the fresh-snow graph, it multiplies packed depth by 3 (300 ÷ 100) and calculates annual averages from the daily values.
+# websites used, https://www.snow-forecast.com/resorts/Arapahoe-Basin/history and, https://www.skiresort.com/en/ski-resort/arapahoe-basin/snow-report/
