@@ -6,7 +6,10 @@ and edge cases across the snowmaking simulation.
 
 import numpy as np
 import pandas as pd
-import pytest
+try:
+    import pytest
+except ImportError:
+    pytest = None
 from snowmaking import (
     MAX_CAPTURE_EFF,
     RHO_SNOW,
@@ -103,3 +106,20 @@ def test_custom_guns_and_volume_scaling():
     )
     assert res_10["success"] and res_20["success"]
     assert res_20["days_to_target"] < res_10["days_to_target"]
+
+
+if __name__ == "__main__":
+    print("Running snowmaking test suite...")
+    test_wet_bulb_at_100_humidity()
+    print("  [PASS] test_wet_bulb_at_100_humidity")
+    test_bigger_droplets_freeze_slower()
+    print("  [PASS] test_bigger_droplets_freeze_slower")
+    test_zero_loss_water_floor()
+    print("  [PASS] test_zero_loss_water_floor")
+    test_melt_toggle_on_vs_off()
+    print("  [PASS] test_melt_toggle_on_vs_off")
+    test_impossible_threshold_returns_nan()
+    print("  [PASS] test_impossible_threshold_returns_nan")
+    test_custom_guns_and_volume_scaling()
+    print("  [PASS] test_custom_guns_and_volume_scaling")
+    print("\nAll 6 verification tests passed successfully!")
