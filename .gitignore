@@ -1,0 +1,77 @@
+# =============================================================================
+# Python
+# =============================================================================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Unit test / coverage / caches
+.pytest_cache/
+.coverage
+htmlcov/
+.cache/
+
+# =============================================================================
+# Jupyter / Notebooks
+# =============================================================================
+.ipynb_checkpoints/
+
+# =============================================================================
+# Environments & Local Secrets
+# =============================================================================
+.env
+.env.local
+*.log
+
+# =============================================================================
+# Editors & IDEs
+# =============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =============================================================================
+# Operating System
+# =============================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# =============================================================================
+# Project Data & Generated Output (Optional)
+# =============================================================================
+# Uncomment the lines below if you prefer NOT to track downloaded weather data
+# or generated figure plots in your Git repository:
+ data/*.csv
+ figures/*.png
