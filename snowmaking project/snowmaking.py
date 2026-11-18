@@ -26,7 +26,7 @@ T_PIPE_C = 4.0            # Supply pond water temperature (deg C)
 
 # Snow gun droplet flight & heat transfer parameters
 T_HANG_SEC = 8.0          # Average droplet hang-time from a tower gun (seconds)
-H_DROPLET = 135.0         # Effective droplet heat transfer coeff (W/(m^2*K))
+H_DROPLET = 600.0         # Effective coupled convective + evaporative heat transfer coeff (W/(m^2*K))
 MAX_CAPTURE_EFF = 0.90    # Max fraction of frozen snow captured on trail (10% wind/sublimation loss)
 MIN_FREEZE_SLUSH = 0.35   # Below 35% frozen fraction, spray runs off as slush
 
@@ -131,8 +131,12 @@ def wet_bulb_temp(t_air_c, rh_pct):
         + 0.00391838 * (rh ** 1.5) * np.arctan(0.023101 * rh)
         - 4.686035
     )
-    # Thermodynamic bound: wet-bulb cannot exceed dry-bulb temperature
-    return np.minimum(t_wb, t)
+    # Thermodynamic bound: wet-bulb cannot exceed dry-bulb temperature; at 100% RH T_wb == T_air
+    t_wb = np.minimum(t_wb, t)
+    t_wb = np.where(rh >= 99.99, t, t_wb)
+    if np.ndim(t_air_c) == 0 and np.ndim(rh_pct) == 0:
+        return float(t_wb)
+    return t_wb
 
 
 # =============================================================================
@@ -142,9 +146,10 @@ def droplet_radius_m(q_gun_lpm):
     """
     Calculates mean water droplet radius (meters) from single-gun flow rate (L/min).
     Higher water flow lowers the air-to-water atomization ratio, producing larger droplets.
+    Calibrated to realistic snow gun nozzle atomization spectra (SMD 150-350 microns).
     """
     q_clamped = np.clip(q_gun_lpm, 20.0, 400.0)
-    r_mm = 0.20 + 0.0018 * q_clamped
+    r_mm = 0.10 + 0.0007 * q_clamped
     return r_mm * 1e-3
 
 

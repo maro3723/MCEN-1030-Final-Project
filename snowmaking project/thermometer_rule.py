@@ -128,9 +128,9 @@ def shoot_for_target_volume(
 def audit_water_losses(sim_result):
     """
     Partitions total pond water pumped into:
-    1. Retained water in final snowpack (Liters)
+    1. Retained water in final snowpack (Liters and m^3)
     2. Unfrozen spray / slush runoff loss (Liters)
-    3. Daytime snowmelt water-equivalent loss (Liters)
+    3. Daytime snowmelt water-equivalent loss (Liters and m^3)
     """
     retained_water_l = sim_result["final_snow_m3"] * (RHO_SNOW / RHO_WATER) * 1000.0
     runoff_water_l = sim_result["wasted_runoff_liters"]
@@ -139,8 +139,10 @@ def audit_water_losses(sim_result):
     return {
         "total_pumped_l": sim_result["water_used_liters"],
         "retained_snow_l": retained_water_l,
+        "retained_snow_m3": sim_result["final_snow_m3"],
         "unfrozen_runoff_l": runoff_water_l,
         "daytime_melt_l": melted_water_l,
+        "melted_snow_m3": sim_result["melted_snow_m3"],
     }
 
 
@@ -213,10 +215,11 @@ if __name__ == "__main__":
     print(f"Guns: {N_GUNS} | Target Snow: {TARGET_SNOW_M3:,.0f} m^3 | Melt Enabled: {ENABLE_MELT}")
     print(f"Required Flow Rate:  {best_q:.1f} L/min per gun")
     print(f"Reached Target?:     {res['success']} ({res['days_to_target']:.2f} days)")
+    print(f"Final Snow Volume:   {res['final_snow_m3']:,.0f} m^3")
     print(f"Total Water Pumped:  {audit['total_pumped_l']/1e6:.2f} Million L")
-    print(f"  - Retained Snow:   {audit['retained_snow_l']/1e6:.2f} Million L")
+    print(f"  - Retained Snow:   {audit['retained_snow_m3']:,.0f} m^3 ({audit['retained_snow_l']/1e6:.2f} Million L water)")
     print(f"  - Unfrozen Runoff: {audit['unfrozen_runoff_l']/1e6:.2f} Million L")
-    print(f"  - Daytime Melt:    {audit['daytime_melt_l']/1e6:.2f} Million L")
+    print(f"  - Daytime Melt:    {audit['melted_snow_m3']:,.0f} m^3 ({audit['daytime_melt_l']/1e6:.2f} Million L water)")
 
     plot_strategy1_diagnostics(
         df_weather, res, best_q, N_GUNS, TARGET_SNOW_M3, enable_melt=ENABLE_MELT
