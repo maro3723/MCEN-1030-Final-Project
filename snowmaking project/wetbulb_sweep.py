@@ -214,16 +214,16 @@ def plot_heatmap_and_tradeoff(
 
 if __name__ == "__main__":
     # User-configurable inputs
-    RESORT_NAME = "Eldora"
+    RESORT_NAME = "A_Basin"
     N_GUNS = 20
-    TARGET_SNOW_M3 = 18000.0
+    TARGET_SNOW_M3 = 20250.0
     ENABLE_MELT = True
 
     cfg = RESORT_PRESETS[RESORT_NAME]
     df_weather = fetch_resort_weather(
         lat=cfg["lat"],
         lon=cfg["lon"],
-        csv_path=f"data/{RESORT_NAME.lower()}_nov.csv",
+        csv_path=f"data/{RESORT_NAME.lower()}_oct15_nov15.csv",
     )
 
     _, baseline_res = shoot_for_target_volume(

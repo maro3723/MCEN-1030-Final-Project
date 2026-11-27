@@ -52,13 +52,13 @@ RESORT_PRESETS = {
         "trail_area_m2": 60000.0,
         "max_pond_liters": 25e6,
     },
-    "Steamboat": {
-        "lat": 40.457,
-        "lon": -106.804,
+    "A_Basin": {
+        "lat": 39.62539,
+        "lon": -105.86078,
         "n_guns": 25,
-        "target_snow_m3": 22500.0,
-        "trail_area_m2": 50000.0,
-        "max_pond_liters": 20e6,
+        "target_snow_m3": 20250.0,
+        "trail_area_m2": 45000.0,
+        "max_pond_liters": 10e6,
     },
 }
 
@@ -69,8 +69,8 @@ RESORT_PRESETS = {
 def fetch_resort_weather(
     lat,
     lon,
-    start_date="2025-11-01",
-    end_date="2025-11-21",
+    start_date="2025-10-15",
+    end_date="2025-11-15",
     csv_path="data/resort_weather.csv",
     timezone="America%2FDenver",
     force_refresh=False
@@ -338,16 +338,16 @@ def simulate_season(
 
 if __name__ == "__main__":
     # User-configurable parameters
-    RESORT_NAME = "Eldora"
+    RESORT_NAME = "A_Basin"
     N_GUNS = 20
-    TARGET_SNOW_M3 = 18000.0
+    TARGET_SNOW_M3 = 20250.0
     ENABLE_MELT = True
 
     cfg = RESORT_PRESETS[RESORT_NAME]
     df_weather = fetch_resort_weather(
         lat=cfg["lat"],
         lon=cfg["lon"],
-        csv_path=f"data/{RESORT_NAME.lower()}_nov.csv"
+        csv_path=f"data/{RESORT_NAME.lower()}_oct15_nov15.csv"
     )
 
     sim = simulate_season(

@@ -73,5 +73,5 @@ $RECYCLE.BIN/
 # =============================================================================
 # Uncomment the lines below if you prefer NOT to track downloaded weather data
 # or generated figure plots in your Git repository:
- data/*.csv
- figures/*.png
+data/*.csv
+figures/*.png

@@ -38,13 +38,13 @@ def run_multi_year_sweep(
     records = []
 
     for yr in years:
-        print(f"Fetching hourly data & running 2D sweep for Nov {yr}...")
+        print(f"Fetching hourly data & running 2D sweep for Oct 15 - Nov 15, {yr}...")
         df_yr = fetch_resort_weather(
             lat=cfg["lat"],
             lon=cfg["lon"],
-            start_date=f"{yr}-11-01",
-            end_date=f"{yr}-11-21",
-            csv_path=f"data/{resort_name.lower()}_nov_{yr}.csv",
+            start_date=f"{yr}-10-15",
+            end_date=f"{yr}-11-15",
+            csv_path=f"data/{resort_name.lower()}_oct15_nov15_{yr}.csv",
         )
 
         sweep = run_2d_sweep(
@@ -80,9 +80,9 @@ def run_multi_year_sweep(
 if __name__ == "__main__":
     # Changeable settings for multi-year analysis
     YEARS_TO_RUN = list(range(2016, 2026))  # Changeable number of years (e.g., 10 years)
-    RESORT = "Eldora"
+    RESORT = "A_Basin"
     NUM_GUNS = 20
-    TARGET_VOLUME_M3 = 18000.0
+    TARGET_VOLUME_M3 = 20250.0
     TOGGLE_MELT = True
 
     run_multi_year_sweep(
@@ -91,4 +91,4 @@ if __name__ == "__main__":
         n_guns=NUM_GUNS,
         target_snow_m3=TARGET_VOLUME_M3,
         enable_melt=TOGGLE_MELT,
-    
+    )

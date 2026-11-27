@@ -177,7 +177,7 @@ def plot_strategy1_diagnostics(
     # Panel 2: Cumulative Water Pumped
     water_ml = sim_result["water_l_history"] / 1e6
     ax2.plot(days, water_ml, color="#ff7f0e", lw=2, label="Cumulative Water Pumped (Million L)")
-    ax2.set_xlabel("Days Since Nov 1")
+    ax2.set_xlabel("Days Since Oct 15")
     ax2.set_ylabel("Water Pumped (Million L)")
     ax2.legend(loc="upper left")
     ax2.grid(True, alpha=0.3)
@@ -198,7 +198,7 @@ if __name__ == "__main__":
     df_weather = fetch_resort_weather(
         lat=cfg["lat"],
         lon=cfg["lon"],
-        csv_path=f"data/{RESORT_NAME.lower()}_nov.csv",
+        csv_path=f"data/{RESORT_NAME.lower()}_oct15_nov15.csv",
     )
 
     best_q, res = shoot_for_target_volume(
