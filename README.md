@@ -4,7 +4,7 @@ To start, you need internet access to use open-mateo, and must pip install numpy
 Within the snowmaking project folder, there are 5 .py files. Three of these, snowmaking.py, wetbulb_sweep.py, and multi_year_analysis.py are essential
 for this program. The other two, (thermometer_rule.py and test_snowmaking.py are for testing and reference).
 
-The snowmaking.py file contains the physics engine for this project. In order to choose a resort for us to run you must look at the available options under
+Start with the snowmaking.py file, as it contains the physics engine for this project. In order to choose a resort for us to run you must look at the available options within this file under
 resort presets starting at line 38.
 
 The presets are formatted as such:
