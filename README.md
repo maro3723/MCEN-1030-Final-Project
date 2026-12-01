@@ -44,7 +44,7 @@ This will output snowmaking results for a specific wetbulb and flow rate. (Note,
 Now you may run wetbulb_sweep.py.
 
 This will output a set of results as follows:
-    ```
+```
     === Strategy 2: Wet-Bulb 2D Sweep (A_Basin) ===
 Guns: 20 | Target Snow: 20,250 m^3 | Melt Enabled: True
 Optimal Wet-Bulb Threshold: -7.42 °C
