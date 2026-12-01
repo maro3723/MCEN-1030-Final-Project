@@ -19,7 +19,7 @@ RESORT_PRESETS = {
         "max_pond_liters": 15e6, #Volume of snowmaking pond in litres
 ```
 
-There are several presets already given. If you wish to simulate a resort not listed already, simply copy this formatting and add it within RESORT_PRESETS.
+There are several resort presets already given. If you wish to simulate a resort not listed already, simply copy this formatting and add it within RESORT_PRESETS.
 
 Then, within each file (other than snowmaking_test.py), there is a section that looks like this:
 
