@@ -53,8 +53,7 @@ Minimum Water Used:         9.06 Million L
 Days to Reach Target:       3.12 days
 ```
 
-These results are the optimal wet-bulb temperature and flow rate for that that given years early season snowmaking.
-Note: (By default, this is set to 2025. It can be changed by altering the start and end date on lines 72 and 73 of snowmaking.py)
+These results are the optimal wet-bulb temperature and flow rate for that that given years (2025) early season snowmaking.
 
 This file will also output some graphs to compare each value in the sweep. They should look similar to the following examples:
 
