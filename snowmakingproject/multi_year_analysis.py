@@ -10,8 +10,8 @@ Outputs the mean, median, and mode of the optimal operating settings
 import statistics
 import numpy as np
 import pandas as pd
-from snowmakingproject.snowmaking import RESORT_PRESETS, fetch_resort_weather
-from snowmakingproject.wetbulb_sweep import run_2d_sweep
+from snowmaking import RESORT_PRESETS, fetch_resort_weather
+from wetbulb_sweep import run_2d_sweep
 
 
 def compute_stats(values, round_decimals=1):

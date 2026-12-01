@@ -10,7 +10,7 @@ try:
     import pytest
 except ImportError:
     pytest = None
-from snowmakingproject.snowmaking import (
+from snowmaking import (
     MAX_CAPTURE_EFF,
     RHO_SNOW,
     RHO_WATER,
@@ -19,7 +19,7 @@ from snowmakingproject.snowmaking import (
     simulate_season,
     wet_bulb_temp,
 )
-from snowmakingproject.wetbulb_sweep import run_2d_sweep
+from wetbulb_sweep import run_2d_sweep
 
 
 def test_wet_bulb_at_100_humidity():

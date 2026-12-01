@@ -11,7 +11,7 @@ the Strategy 1 timeline.
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from snowmakingproject.snowmaking import (
+from snowmaking import (
     RESORT_PRESETS,
     RHO_SNOW,
     RHO_WATER,
