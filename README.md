@@ -32,10 +32,10 @@ if __name__ == "__main__":
     ENABLE_MELT = True
 ```
 
-For thermometer_rule.py, this is located on line 190
-For snowmaking.py this is located on line 339
-For wetbulb_sweep.py this is located at line 215
-For multi_year_analysis.py this is located on line 80
+For thermometer_rule.py, this is located on line 190.
+For snowmaking.py this is located on line 339.
+For wetbulb_sweep.py this is located at line 215.
+For multi_year_analysis.py this is located on line 80.
 
 Ensure all of these match with your chosen preset before running each file. Changing enable_melt to false will remove accounting for snow melt within the simulation.
 
