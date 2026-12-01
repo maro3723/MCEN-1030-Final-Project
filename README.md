@@ -32,18 +32,18 @@ if __name__ == "__main__":
     ENABLE_MELT = True
 ```
 
-    For thermometer_rule.py, this is located on line 190
-    For snowmaking.py this is located on line 339
-    For wetbulb_sweep.py this is located at line 215
-    For multi_year_analysis.py this is located on line 80
+For thermometer_rule.py, this is located on line 190
+For snowmaking.py this is located on line 339
+For wetbulb_sweep.py this is located at line 215
+For multi_year_analysis.py this is located on line 80
 
-    Ensure all of these match with your chosen preset before running each file. Changing enable_melt to false will remove accounting for snow melt within the simulation.
+Ensure all of these match with your chosen preset before running each file. Changing enable_melt to false will remove accounting for snow melt within the simulation.
 
-    Now, you are ready to run files. Run snowmaking.py to ensure you have no errors from incorrectly inputting your resort.
-    This will output snowmaking results for a specific wetbulb and flow rate. (Note, this data itself is not insightful, its simply the starting value for the sweep)
-    Now you may run wetbulb_sweep.py.
+Now, you are ready to run files. Run snowmaking.py to ensure you have no errors from incorrectly inputting your resort.
+This will output snowmaking results for a specific wetbulb and flow rate. (Note, this data itself is not insightful, its simply the starting value for the sweep)
+Now you may run wetbulb_sweep.py.
 
-    This will output a set of results as follows:
+This will output a set of results as follows:
     ```
     === Strategy 2: Wet-Bulb 2D Sweep (A_Basin) ===
 Guns: 20 | Target Snow: 20,250 m^3 | Melt Enabled: True
