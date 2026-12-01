@@ -8,6 +8,7 @@ The snowmaking.py file contains the physics engine for this project. In order to
 resort presets starting at line 38.
 
 The presets are formatted as such:
+```
 RESORT_PRESETS = {
     "Eldora": {
         "lat": 39.937,     #Latitude of ski area
@@ -16,16 +17,20 @@ RESORT_PRESETS = {
         "target_snow_m3": 18000.0,  # 40,000 m^2 trail * 0.45 m depth
         "trail_area_m2": 40000.0, #Area of trail
         "max_pond_liters": 15e6, #Volume of snowmaking pond in litres
+```
 
 There are several presets already given. If you wish to simulate a resort not listed already, simply copy this formatting and add it within RESORT_PRESETS.
 
 Then, within each file (other than snowmaking_test.py), there is a section that looks like this:
+
+```
 if __name__ == "__main__":
     # User-configurable parameters
     RESORT_NAME = "A_Basin" #Put preset name here
     N_GUNS = 20
     TARGET_SNOW_M3 = 20250.0
     ENABLE_MELT = True
+```
 
     For thermometer_rule.py, this is located on line 190
     For snowmaking.py this is located on line 339
@@ -39,12 +44,14 @@ if __name__ == "__main__":
     Now you may run wetbulb_sweep.py.
 
     This will output a set of results as follows:
+    ```
     === Strategy 2: Wet-Bulb 2D Sweep (A_Basin) ===
 Guns: 20 | Target Snow: 20,250 m^3 | Melt Enabled: True
 Optimal Wet-Bulb Threshold: -7.42 °C
 Optimal Nozzle Flow Rate:   290.5 L/min per gun
 Minimum Water Used:         9.06 Million L
 Days to Reach Target:       3.12 days
+```
 
 These results are the optimal wet-bulb temperature and flow rate for that that given years early season snowmaking.
 Note: (By default, this is set to 2025. It can be changed by altering the start and end date on lines 72 and 73 of snowmaking.py)
