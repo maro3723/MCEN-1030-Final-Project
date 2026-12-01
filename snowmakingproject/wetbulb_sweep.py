@@ -10,8 +10,8 @@ and daytime snowmelt toggle (enable_melt).
 import os
 import numpy as np
 import matplotlib.pyplot as plt
-from snowmaking import RESORT_PRESETS, fetch_resort_weather, simulate_season
-from thermometer_rule import shoot_for_target_volume
+from snowmakingproject.snowmaking import RESORT_PRESETS, fetch_resort_weather, simulate_season
+from snowmakingproject.thermometer_rule import shoot_for_target_volume
 
 
 def run_2d_sweep(
