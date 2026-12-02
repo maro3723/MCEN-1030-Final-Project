@@ -189,7 +189,7 @@ def plot_strategy1_diagnostics(
 
 if __name__ == "__main__":
     # User-configurable inputs
-    RESORT_NAME = "A_basin"
+    RESORT_NAME = "A_Basin"
     N_GUNS = 20
     TARGET_SNOW_M3 = 20250.0
     ENABLE_MELT = True
