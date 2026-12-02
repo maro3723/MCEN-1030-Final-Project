@@ -19,7 +19,7 @@ RESORT_PRESETS = {
         "max_pond_liters": 15e6, #Volume of snowmaking pond in litres
 ```
 
-There are several presets already given. If you wish to simulate a resort not listed already, simply copy this formatting and add it within RESORT_PRESETS.
+There are several resort presets already given. If you wish to simulate a resort not listed already, simply copy this formatting and add it within RESORT_PRESETS.
 
 Then, within each file (other than snowmaking_test.py), there is a section that looks like this:
 
@@ -73,4 +73,4 @@ ensure the results make sense. It will return a pass/fail for each test.
 Finally, thermometer_rule.py is simply a fun tool to compare with wetbulb_sweep.py. It will run a 1d sweep for flow rate with a set wet bulb temperature.
 The results will be outputted in a similar way to wetbulb_sweep. The idea here is simply to compare how much water is used for both.
 This gives an interesting reference for how much water you actually save by considering real world temperature data and simulating as we have done.
-In most of my tests, the optimum in thermometer_rule.py uses around 1 million more liters than in wetbulb_sweep.py.
+In most of our tests, the optimum in thermometer_rule.py uses around 1 million more liters than in wetbulb_sweep.py.

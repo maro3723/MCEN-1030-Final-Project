@@ -189,9 +189,9 @@ def plot_strategy1_diagnostics(
 
 if __name__ == "__main__":
     # User-configurable inputs
-    RESORT_NAME = "Eldora"
+    RESORT_NAME = "A_Basin"
     N_GUNS = 20
-    TARGET_SNOW_M3 = 18000.0
+    TARGET_SNOW_M3 = 20250.0
     ENABLE_MELT = True
 
     cfg = RESORT_PRESETS[RESORT_NAME]
